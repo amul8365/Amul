@@ -1,2 +1,4 @@
+streamlittransformers
+torchstreamlit
 transformers
 torch
