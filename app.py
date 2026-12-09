@@ -1,5 +1,5 @@
 import streamlit as st
-from transformers import pipeline
+import re
 
 st.set_page_config(page_title="AI Text Summarizer", page_icon="✨")
 st.title("✨ AI Text Summarizer")
@@ -12,7 +12,11 @@ if st.button("Summarize"):
         st.warning("Konjam text kudunga bro!")
     else:
         with st.spinner("Summarize pannitu iruken..."):
-            summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
-            summary = summarizer(text, max_length=130, min_length=30, do_sample=False)
+            sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+            sentences = [s for s in sentences if len(s) > 20]
+            if len(sentences) <= 3:
+                summary = text
+            else:
+                summary = " ".join(sentences[:3])
             st.success("Summary ready!")
-            st.write(summary[0]['summary_text'])
+            st.write(summary)
